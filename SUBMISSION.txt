@@ -1,0 +1,13 @@
+Name: Harshit Kumar Gautam
+Email: cs5210129@iitd.ac.in
+
+OS: Windows (MINGW64)
+CPU: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+RAM: 8 GB
+
+Language & version: Python 3.11 (from environment.yaml)
+
+Optional notes:
+- Part A (Factory) solved using cvxpy with the ECOS solver.
+- Part B (Belts) solved using networkx for max-flow/min-cut.
+- All dependencies are listed in environment.yaml.
