@@ -81,3 +81,11 @@ If the max-flow does not saturate the demand, the problem is infeasible. A **min
 * **Solver:** `cvxpy` (with the `ECOS` solver) for Part A; `networkx` for Part B. These are robust, industry-standard libraries.
 * **Tolerances:** The assignment's tolerance of 1e-9 is used primarily for filtering output (e.g., not printing a recipe with $0.0$ crafts). The solvers handle internal numeric precision.
 * **Determinism:** Ensured by alphabetically sorting all item names, recipe names, and machine names before building any matrices or graphs. This guarantees that the `cvxpy` and `networkx` models are structurally identical for identical inputs, leading to deterministic output.
+
+---
+
+## Failure Modes & Edge Cases
+
+* **Infeasible Raw Supplies/Machine Counts:** These are handled naturally by the LP. If a raw supply cap or machine cap is 0 or too low, the LP solver will correctly find no feasible solution (if that resource is required) and proceed to the infeasibility report, identifying the cap as a bottleneck.
+* **Degenerate or Redundant Recipes:** The LP formulation handles this. The objective to minimize total machines will automatically select the most efficient recipe or combination of recipes if multiple redundant options exist.
+* **Disconnected Graph Components (Belts):** If the graph is disconnected and a source cannot reach the sink, the max-flow algorithm will fail to find a path. The feasibility check will fail, and the min-cut will correctly identify the disconnected component as the bottleneck.
